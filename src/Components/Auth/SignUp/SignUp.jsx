@@ -1,5 +1,6 @@
+
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import auth from "../firebase.config"
+import auth from "../../../firebase.config";
 
 const SignUp = () => {
   const handleSignUp = (e) => {
@@ -9,8 +10,13 @@ const SignUp = () => {
     console.log(email, password);
 
     //create user
-    createUserWithEmailAndPassword (auth)
-
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((result) => {
+        console.log(result);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
   };
   return (
     <div className="hero bg-base-200 min-h-screen">
@@ -28,6 +34,7 @@ const SignUp = () => {
             <form onSubmit={handleSignUp} className="fieldset">
               <label className="label">Email</label>
               <input
+                required
                 type="email"
                 name="email"
                 className="input"
@@ -35,6 +42,7 @@ const SignUp = () => {
               />
               <label className="label">Password</label>
               <input
+                required
                 type="password"
                 name="password"
                 className="input"
